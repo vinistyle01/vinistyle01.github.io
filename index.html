@@ -168,7 +168,7 @@ footer{background:#141414;color:#d8d8d8;padding:32px 0 calc(28px + env(safe-area
       <li><a href="#mercado-livre">Mercado Livre</a></li>
       <li><a href="#shopee">Shopee</a></li>
     </ul>
-    <p class="f-txt">Alguns links desta página são de afiliado: se você comprar por eles, eu recebo uma pequena comissão, sem custo extra para você.</p>
+    <p class="f-txt">Todos os links desta página são de afiliado: se você comprar por eles, eu recebo uma pequena comissão, sem custo extra para você.</p>
     <p class="f-txt" style="margin-top:8px">© <span id="ano"></span> Vini Style. Todos os direitos reservados.</p>
   </div>
 </footer>
@@ -254,7 +254,6 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
         </div>`).join("")}
     </div>
     <div class="slide"><span>Arraste para o lado</span><button type="button" data-d="-1" aria-label="Voltar">‹</button><button type="button" data-d="1" aria-label="Avançar">›</button></div>
-    ${l.produtos.some(p => p.link === "#") ? '<p class="note">Produtos de exemplo: me mande seus links reais para trocar.</p>' : ""}
   </section>`).join("");
 document.getElementById("ano").textContent = new Date().getFullYear();
 
