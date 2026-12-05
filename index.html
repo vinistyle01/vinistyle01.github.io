@@ -99,6 +99,8 @@ h1{font:clamp(38px,11vw,60px)/.95 "Archivo Black",sans-serif;margin:6px 0 0;lett
 .tabs a:nth-child(2){animation-delay:.1s}.tabs a:nth-child(3){animation-delay:.2s}
 .tabs a:hover,.tabs a.on{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
 .t-ml{background:var(--ml);color:#2d3277}.t-sh{background:var(--sh);color:#fff}.t-tk{background:#141414;color:#fff;box-shadow:inset 3px 0 0 var(--tk2),inset -3px 0 0 var(--tk)}
+.t-tk,.vit-tk{color:#fff!important;text-shadow:-1.5px -1px 0 var(--tk2),1.5px 1px 0 var(--tk),0 0 10px rgba(255,255,255,.35)}
+.t-tk{background:linear-gradient(135deg,#1c1c1c,#000)}
 </style>
 <nav class="tabs" aria-label="Lojas">
   <div class="wrap">
@@ -235,7 +237,7 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
       <h2>${esc(l.nome)}</h2>
       <span class="count">${l.produtos.length} ${l.produtos.length === 1 ? "produto" : "produtos"}</span>
     </div>
-    ${l.vitrine === "#" ? "" : `<a class="vit" href="${esc(l.vitrine)}" target="_blank" rel="noopener sponsored" style="background:${l.cor};color:${l.corTxt}">
+    ${l.vitrine === "#" ? "" : `<a class="vit${l.id === "tiktok-shop" ? " vit-tk" : ""}" href="${esc(l.vitrine)}" target="_blank" rel="noopener sponsored" style="background:${l.cor};color:${l.corTxt}">
       ${esc(l.textoVitrine)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>`}
