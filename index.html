@@ -220,7 +220,7 @@ const lojas = [
     { nome:"Basic Whey Growth 1 kg", desc:"Whey protein sabor chocolate", preco:"Ver preço", link:"https://meli.la/2ur6MuW", foto:"whey.jpg" },
     { nome:"100% Whey Concentrado Growth 900 g", desc:"21 g de proteína por porção, sabor chocolate", preco:"Ver preço", link:"https://meli.la/1JQrFU9", foto:"whey100.jpg" }
   ]},
-  { id:"shopee", nome:"Shopee", cor:"var(--sh)", corTxt:"#fff", corBtn:"#e60012",
+  { id:"shopee", nome:"Shopee", cor:"var(--sh)", corTxt:"#fff", corBtn:"#e60012", corBtnTxt:"#000",
     vitrine:"#", textoVitrine:"Ver minha vitrine na Shopee", produtos:[
     { nome:"Produto exemplo 1", desc:"Use cupom de frete grátis", preco:"R$ 39,90", link:"#" },
     { nome:"Produto exemplo 2", desc:"Várias cores disponíveis", preco:"R$ 59,90", link:"#" },
@@ -248,7 +248,7 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
             <small>${esc(p.desc)}</small>
             <span class="row">
               <span class="price">${esc(p.preco)}</span>
-              ${p.link === "#" ? `<span class="btn" style="background:${l.corBtn || l.cor};color:${l.corTxt};opacity:.6">Em breve</span>` : `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" style="background:${l.corBtn || l.cor};color:${l.corTxt};text-decoration:none">Comprar</a>`}
+              ${p.link === "#" ? `<span class="btn" style="background:${l.corBtn || l.cor};color:${l.corBtnTxt || l.corTxt};opacity:.6">Em breve</span>` : `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" style="background:${l.corBtn || l.cor};color:${l.corBtnTxt || l.corTxt};text-decoration:none">Comprar</a>`}
             </span>
           </span>
         </div>`).join("")}
