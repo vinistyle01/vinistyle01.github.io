@@ -25,7 +25,7 @@ a{color:inherit}
 <body>
 
 <style>
-.hero{background:#141414;color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+.hero{background:#141414;color:#fff;padding:22px 0 20px;position:relative;overflow:hidden}
 .hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.45;animation:drift 9s ease-in-out infinite alternate}
 .hero::before{background:var(--tk);left:-160px;top:-120px}
 .hero::after{background:var(--tk2);right:-180px;bottom:-200px;animation-delay:-4s}
@@ -34,8 +34,9 @@ a{color:inherit}
 .av{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--tk),#ff8a00 55%,var(--ml));display:grid;place-items:center;box-shadow:0 0 0 4px #141414,0 0 0 7px rgba(255,255,255,.18);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both,glow 3s ease-in-out 1s infinite}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 @keyframes glow{50%{box-shadow:0 0 0 4px #141414,0 0 0 7px rgba(255,255,255,.18),0 0 40px 8px rgba(254,44,85,.55)}}
-.av{padding:4px;width:132px;height:132px}.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #141414}
-h1{font:clamp(56px,17vw,104px)/.95 "Archivo Black",sans-serif;margin:6px 0 0;letter-spacing:-1px;background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--tk2) 50%,var(--tk) 56%,#fff 66%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s .15s both,shine 4s linear 1.2s infinite}
+.av{padding:3px;width:76px;height:76px}.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #141414}
+.id{gap:8px}
+h1{font:clamp(38px,11vw,60px)/.95 "Archivo Black",sans-serif;margin:6px 0 0;letter-spacing:-1px;background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--tk2) 50%,var(--tk) 56%,#fff 66%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s .15s both,shine 4s linear 1.2s infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
 .bio{margin:0;color:#cfcfcf;max-width:34ch;animation:up .8s .3s both}
@@ -46,8 +47,7 @@ h1{font:clamp(56px,17vw,104px)/.95 "Archivo Black",sans-serif;margin:6px 0 0;let
   <div class="wrap id">
     <div class="av"><img src="perfil.jpg" alt="Foto de perfil do Vini Style" width="320" height="320"></div>
     <h1>Vini Style</h1>
-    <p class="bio">Os produtos que eu uso e recomendo, separados por loja. Clicou, comprou com segurança.</p>
-    <span class="tag">Achados com link direto</span>
+    <p class="bio">Toque no produto e compre direto.</p>
   </div>
 </header>
 
@@ -86,6 +86,8 @@ main{padding:8px 0 24px}
 @media(min-width:560px){.list{grid-auto-columns:78%}}
 .item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;transition:transform .25s,box-shadow .25s,opacity .6s,translate .6s}
 .item:hover{box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.item.tap{cursor:pointer}.item.tap:active{transform:scale(.98)}
+.shelf:first-child{padding-top:16px}
 .btn{min-height:44px;display:inline-flex;align-items:center}
 .js .item.hide{opacity:0;translate:0 26px}
 .sh-head{transition:opacity .6s,translate .6s}.js .sh-head.hide{opacity:0;translate:-20px 0}
@@ -198,7 +200,7 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
     </a>
     <div class="list${l.produtos.length > 2 ? " r2" : ""}" tabindex="0" aria-label="Produtos ${esc(l.nome)}">
       ${l.produtos.map(p => `
-        <div class="item${p.video ? " has-v" : ""}">
+        <div class="item${p.video ? " has-v" : ""}${p.link !== "#" ? " tap" : ""}">
           ${p.video ? `<span class="vthumb"><video src="${esc(p.video)}" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="metadata" tabindex="-1" aria-hidden="true"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
           <span class="info">
             <b>${esc(p.nome)}</b>
@@ -253,22 +255,50 @@ const noTikTok = /musical_ly|tiktok|bytedance|trill_|bytelocale|aweme/i.test(ua)
 const android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua);
 const fd = document.getElementById("fora");
 let linkAtual = "";
+const mostraJanela = (link, aviso) => {
+  linkAtual = link;
+  fd.querySelector(".f-url").textContent = link;
+  fd.querySelector(".f-ok").textContent = aviso || "";
+  fd.hidden = false;
+};
+/* Tenta abrir o link direto no navegador do celular (Chrome no Android, Safari no iPhone).
+   Se o celular bloquear, a janela de ajuda aparece sozinha. */
+const abreFora = link => {
+  const sem = link.replace(/^https?:\/\//, "");
+  let saiu = false;
+  const marcaSaida = () => { if (document.visibilityState === "hidden") saiu = true; };
+  document.addEventListener("visibilitychange", marcaSaida);
+  addEventListener("pagehide", () => { saiu = true; }, { once: true });
+  if (android) {
+    const volta = location.href.split("#")[0] + "#abrir=" + encodeURIComponent(link);
+    location.href = "intent://" + sem + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(volta) + ";end";
+  } else if (ios) location.href = "x-safari-https://" + sem;
+  else { window.open(link, "_blank"); return; }
+  setTimeout(() => {
+    document.removeEventListener("visibilitychange", marcaSaida);
+    if (!saiu && document.visibilityState === "visible") mostraJanela(link);
+  }, 1600);
+};
 document.addEventListener("click", e => {
-  const a = e.target.closest && e.target.closest('a[href*="tiktok.com"]');
+  if (!e.target.closest) return;
+  /* Tocar em qualquer parte do cartão = Comprar */
+  const card = e.target.closest(".item.tap");
+  if (card && !e.target.closest("a")) { const b = card.querySelector("a.btn"); if (b) { b.click(); return; } }
+  const a = e.target.closest('a[href*="tiktok.com"]');
   if (!a || !noTikTok) return;
   e.preventDefault();
-  linkAtual = a.href;
-  fd.querySelector(".f-url").textContent = linkAtual;
-  fd.querySelector(".f-ok").textContent = "";
-  fd.hidden = false;
+  abreFora(a.href);
 });
+/* Se o Chrome não abriu, o site volta com o link na página e mostra a ajuda */
+if (location.hash.startsWith("#abrir=")) {
+  const l = decodeURIComponent(location.hash.slice(7));
+  history.replaceState(null, "", location.pathname);
+  if (/^https:\/\/[^\/]*tiktok\.com\//.test(l)) mostraJanela(l);
+}
 fd.addEventListener("click", e => { if (e.target === fd || e.target.closest(".f-x")) fd.hidden = true; });
 fd.querySelector(".f-abrir").addEventListener("click", () => {
-  const sem = linkAtual.replace(/^https?:\/\//, "");
-  if (android) location.href = "intent://" + sem + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(linkAtual) + ";end";
-  else if (ios) location.href = "x-safari-https://" + sem;
-  else window.open(linkAtual, "_blank");
-  setTimeout(() => { fd.querySelector(".f-ok").textContent = "Não abriu? Use o botão Copiar link ou os 3 pontinhos lá em cima."; }, 1500);
+  abreFora(linkAtual);
+  setTimeout(() => { fd.querySelector(".f-ok").textContent = "Não abriu? Use o botão Copiar link ou os 3 pontinhos lá em cima."; }, 1700);
 });
 fd.querySelector(".f-copiar").addEventListener("click", async () => {
   let ok = false;
