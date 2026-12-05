@@ -216,9 +216,7 @@ const lojas = [
   ]},
   { id:"mercado-livre", nome:"Mercado Livre", cor:"var(--ml)", corTxt:"#2d3277",
     vitrine:"#", textoVitrine:"Recomendados no Mercado Livre", produtos:[
-    { nome:"Produto exemplo 1", desc:"Frete rápido, chega em poucos dias", preco:"R$ 89,90", link:"#" },
-    { nome:"Produto exemplo 2", desc:"O mais vendido da semana", preco:"R$ 129,90", link:"#" },
-    { nome:"Produto exemplo 3", desc:"Ótimo custo-benefício", preco:"R$ 49,90", link:"#" }
+    { nome:"Creatina Monohidratada Growth 250 g", desc:"Creatina pura em pó, nova fórmula", preco:"Ver preço", link:"https://meli.la/1KeKa6E", foto:"creatina.jpg" }
   ]},
   { id:"shopee", nome:"Shopee", cor:"var(--sh)", corTxt:"#fff",
     vitrine:"#", textoVitrine:"Ver minha vitrine na Shopee", produtos:[
@@ -233,16 +231,16 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
     <div class="sh-head">
       <span class="dot" style="background:${l.cor}"></span>
       <h2>${esc(l.nome)}</h2>
-      <span class="count">${l.produtos.length} produtos</span>
+      <span class="count">${l.produtos.length} ${l.produtos.length === 1 ? "produto" : "produtos"}</span>
     </div>
-    <a class="vit" href="${esc(l.vitrine)}" target="_blank" rel="noopener sponsored" style="background:${l.cor};color:${l.corTxt}">
+    ${l.vitrine === "#" ? "" : `<a class="vit" href="${esc(l.vitrine)}" target="_blank" rel="noopener sponsored" style="background:${l.cor};color:${l.corTxt}">
       ${esc(l.textoVitrine)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+    </a>`}
     <div class="list${l.produtos.length > 2 ? " r2" : ""}" tabindex="0" aria-label="Produtos ${esc(l.nome)}">
       ${l.produtos.map(p => `
-        <div class="item${p.video ? " has-v" : ""}${p.link !== "#" ? " tap" : ""}">
-          ${p.video ? `<span class="vthumb"><video src="${esc(p.video)}" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="metadata" tabindex="-1" aria-hidden="true"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
+        <div class="item${p.video || p.foto ? " has-v" : ""}${p.link !== "#" ? " tap" : ""}">
+          ${p.foto ? `<span class="vthumb"><img src="${esc(p.foto)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>` : p.video ? `<span class="vthumb"><video src="${esc(p.video)}" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="metadata" tabindex="-1" aria-hidden="true"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
           <span class="info">
             <b>${esc(p.nome)}</b>
             <small>${esc(p.desc)}</small>
