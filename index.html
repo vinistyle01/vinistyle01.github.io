@@ -24,17 +24,45 @@ a{color:inherit}
 </head>
 <body>
 <style>
-.ir{display:none;background:#fe2c55;color:#fff;padding:12px 64px 12px 16px;font-weight:700;font-size:16px;line-height:1.3;position:relative}
-.ir span{display:block;font-weight:500;font-size:14px;opacity:.95;margin-top:2px}
-.ir b{position:absolute;right:14px;top:50%;translate:0 -50%;font-size:34px;line-height:1;animation:sobe 1s ease-in-out infinite}
-@keyframes sobe{50%{transform:translate(4px,-6px)}}
-.notk .ir{display:block}
+.ir{display:none;position:fixed;inset:0;z-index:100;background:#141414;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(24px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif}
+.notk .ir{display:flex}.notk body{overflow:hidden}
+.ir .seta{position:absolute;top:6px;right:14px;font-size:44px;line-height:1;color:#25f4ee;animation:sobe .9s ease-in-out infinite}
+@keyframes sobe{50%{transform:translate(5px,-7px)}}
+.ir img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fe2c55;margin-bottom:14px}
+.ir h2{font:28px/1.1 "Archivo Black",sans-serif;margin:0 0 10px}
+.ir p{margin:0 0 18px;color:#cfcfcf;font-size:16px;max-width:30ch}
+.ir .bt{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:58px;border:0;border-radius:16px;background:#fe2c55;color:#fff;font:700 18px Inter,sans-serif;cursor:pointer;animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.04)}}
+.ir .passo{margin-top:22px;background:#1f1f1f;border:1px solid #333;border-radius:14px;padding:14px 16px;font-size:15px;color:#e6e6e6;max-width:340px;text-align:left}
+.ir .ok{min-height:1.3em;margin:10px 0 0;font-size:14px;color:#25f4ee}
+.ir .fica{margin-top:18px;background:none;border:0;color:#9a9a9a;font-size:14px;text-decoration:underline;padding:10px;cursor:pointer}
 </style>
-<div class="ir" id="ir">Toque nos 3 pontinhos ⋯ lá em cima<span>e escolha <u>Abrir no navegador</u>. Assim o Comprar vai direto pro produto.</span><b aria-hidden="true">↗</b></div>
+<div class="ir" id="ir" role="dialog" aria-modal="true" aria-labelledby="ir-t">
+  <span class="seta" aria-hidden="true">↗</span>
+  <img src="perfil.jpg" alt="">
+  <h2 id="ir-t">Abra no seu navegador</h2>
+  <p>Para os botões de compra funcionarem direto, abra a vitrine no Chrome ou no Safari.</p>
+  <button type="button" class="bt" id="ir-bt">Abrir no navegador</button>
+  <p class="ok" id="ir-ok" aria-live="polite"></p>
+  <div class="passo">Não abriu? Toque nos <b>3 pontinhos ⋯</b> lá em cima, à direita, e escolha <b>Abrir no navegador</b>.</div>
+  <button type="button" class="fica" id="ir-fica">Continuar aqui mesmo</button>
+</div>
 <script>
-/* Aberto dentro do TikTok: mostra a faixa ensinando a abrir no navegador.
-   (O TikTok bloqueia o site de abrir o navegador sozinho.) */
-if (/musical_ly|tiktok|bytedance|trill_|bytelocale|aweme/i.test(navigator.userAgent || "")) document.documentElement.classList.add("notk");
+/* Aberto dentro do TikTok: a primeira tela já pede para ir ao navegador. */
+(function(){
+  var ua = navigator.userAgent || "";
+  if (!/musical_ly|tiktok|bytedance|trill_|bytelocale|aweme/i.test(ua)) return;
+  document.documentElement.classList.add("notk");
+  var url = location.href.split("#")[0], sem = url.replace(/^https?:\/\//, "");
+  document.addEventListener("DOMContentLoaded", function(){
+    document.getElementById("ir-bt").addEventListener("click", function(){
+      if (/android/i.test(ua)) location.href = "intent://" + sem + "#Intent;scheme=https;package=com.android.chrome;end";
+      else if (/iphone|ipad|ipod/i.test(ua)) location.href = "x-safari-https://" + sem;
+      setTimeout(function(){ document.getElementById("ir-ok").textContent = "Se não abriu, use os 3 pontinhos ⋯ lá em cima ↗"; }, 1500);
+    });
+    document.getElementById("ir-fica").addEventListener("click", function(){ document.documentElement.classList.remove("notk"); });
+  });
+})();
 </script>
 
 <style>
