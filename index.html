@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vini Style | Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante, direto, de vendedor que conhece o produto
+   IDEA: uma vitrine de loja de rua, com uma prateleira para cada loja
+   PICTURE: o cartão de identidade Vini Style no topo, com etiqueta de preço pendurada
+   COLOUR and TYPE: fundo grafite, etiqueta branca, uma cor por loja; Archivo Black + Inter
+   LAYOUT: coluna única de celular, abas por loja, prateleiras com produtos, rodapé */
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#141414,#f4f4f4);--mut:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#e2ded6,#2c2c2c);--ml:#ffe600;--sh:#ee4d2d;--tk:#fe2c55;--tk2:#25f4ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tk2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#141414;color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(40px);opacity:.45;animation:drift 9s ease-in-out infinite alternate}
+.hero::before{background:var(--tk);left:-160px;top:-120px}
+.hero::after{background:var(--tk2);right:-180px;bottom:-200px;animation-delay:-4s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.id{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.av{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--tk),#ff8a00 55%,var(--ml));display:grid;place-items:center;box-shadow:0 0 0 4px #141414,0 0 0 7px rgba(255,255,255,.18);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both,glow 3s ease-in-out 1s infinite}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 0 4px #141414,0 0 0 7px rgba(255,255,255,.18),0 0 40px 8px rgba(254,44,85,.55)}}
+.av{padding:4px;width:132px;height:132px}.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #141414}
+h1{font:clamp(56px,17vw,104px)/.95 "Archivo Black",sans-serif;margin:6px 0 0;letter-spacing:-1px;background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--tk2) 50%,var(--tk) 56%,#fff 66%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s .15s both,shine 4s linear 1.2s infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.bio{margin:0;color:#cfcfcf;max-width:34ch;animation:up .8s .3s both}
+.tag{display:inline-block;background:#fff;color:#141414;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;animation:up .8s .45s both,bob 2.6s ease-in-out 1.4s infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+</style>
+<header class="hero">
+  <div class="wrap id">
+    <div class="av"><img src="perfil.jpg" alt="Foto de perfil do Vini Style" width="320" height="320"></div>
+    <h1>Vini Style</h1>
+    <p class="bio">Os produtos que eu uso e recomendo, separados por loja. Clicou, comprou com segurança.</p>
+    <span class="tag">Achados com link direto</span>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-block:12px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;text-align:center;line-height:1.15;padding:4px;transition:transform .2s,box-shadow .2s;animation:up .6s both}
+.tabs a:nth-child(2){animation-delay:.1s}.tabs a:nth-child(3){animation-delay:.2s}
+.tabs a:hover,.tabs a.on{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.t-ml{background:var(--ml);color:#2d3277}.t-sh{background:var(--sh);color:#fff}.t-tk{background:#141414;color:#fff;box-shadow:inset 3px 0 0 var(--tk2),inset -3px 0 0 var(--tk)}
+</style>
+<nav class="tabs" aria-label="Lojas">
+  <div class="wrap">
+    <a class="t-tk" href="#tiktok-shop">TikTok Shop</a>
+    <a class="t-ml" href="#mercado-livre">Mercado Livre</a>
+    <a class="t-sh" href="#shopee">Shopee</a>
+  </div>
+</nav>
+
+<style>
+main{padding:8px 0 24px}
+.shelf{padding-top:28px;scroll-margin-top:76px}
+.sh-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dot{width:14px;height:14px;border-radius:4px;flex:none}
+.shelf h2{font:26px/1.1 "Archivo Black",sans-serif;margin:0}
+.count{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.list{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.list::-webkit-scrollbar{display:none}
+.list.r2{grid-template-rows:repeat(2,auto)}
+.list>.item{scroll-snap-align:start}
+.slide{display:flex;align-items:center;gap:8px;margin-top:4px}
+.slide span{color:var(--mut);font-size:14px;margin-right:auto}
+.slide button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:transform .2s,opacity .2s}
+.slide button:active{transform:scale(.9)}
+.slide button:disabled{opacity:.35;cursor:default}
+@media(min-width:560px){.list{grid-auto-columns:78%}}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;transition:transform .25s,box-shadow .25s,opacity .6s,translate .6s}
+.item:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.item:active{transform:scale(.98)}
+.js .item.hide{opacity:0;translate:0 26px}
+.sh-head{transition:opacity .6s,translate .6s}.js .sh-head.hide{opacity:0;translate:-20px 0}
+.btn{transition:transform .2s}.item:hover .btn{transform:translateX(3px)}
+.thumb{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-4deg) scale(1.04)}}
+.thumb{width:72px;height:72px;border-radius:12px;display:grid;place-items:center;font:28px/1 "Archivo Black",sans-serif}
+.info b{display:block;font-size:16px;line-height:1.3}
+.info small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.price{font-weight:700;white-space:nowrap}
+.btn{margin-left:auto;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.item.has-v{grid-template-columns:110px minmax(0,1fr)}
+.vthumb{width:110px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#141414;position:relative}
+.vthumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.note{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.vit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-bottom:14px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.vit::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 3.2s ease-in-out 1s infinite}
+@keyframes sweep{60%,100%{transform:translateX(100%)}}
+.vit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.vit svg{width:20px;height:20px;flex:none}
+</style>
+<main class="wrap" id="lojas"></main>
+
+<style>
+footer{background:#141414;color:#d8d8d8;padding:32px 0 calc(28px + env(safe-area-inset-bottom));margin-top:16px;text-align:center}
+.f-name{font:26px/1 "Archivo Black",sans-serif;color:#fff;margin:0 0 10px}
+.f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 0 16px;padding:0;list-style:none}
+.f-links a{text-decoration:none;font-weight:600;display:inline-block;padding:10px 4px}
+.f-txt{font-size:13px;color:#9a9a9a;margin:0 auto;max-width:44ch}
+</style>
+<footer>
+  <div class="wrap">
+    <p class="f-name">Vini Style</p>
+    <ul class="f-links">
+      <li><a href="#tiktok-shop">TikTok Shop</a></li>
+      <li><a href="#mercado-livre">Mercado Livre</a></li>
+      <li><a href="#shopee">Shopee</a></li>
+    </ul>
+    <p class="f-txt">Alguns links desta página são de afiliado: se você comprar por eles, eu recebo uma pequena comissão, sem custo extra para você.</p>
+    <p class="f-txt" style="margin-top:8px">© <span id="ano"></span> Vini Style. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* EDITE AQUI: troque nome, descrição, preço e link de cada produto. */
+const lojas = [
+  { id:"tiktok-shop", nome:"TikTok Shop", cor:"#141414", corTxt:"#fff",
+    vitrine:"https://www.tiktok.com/@stylebrasil01", textoVitrine:"Ver minha loja no TikTok Shop", produtos:[
+    { nome:"Filtro externo para aquário", desc:"Água limpa e cristalina, fácil de instalar", preco:"Ver preço", link:"https://vt.tiktok.com/ZSsWXBpNM/", video:"filtro-aquario.mp4" },
+    { nome:"Filtro Canister SunSun HW-702A", desc:"Filtro externo com bomba, 1000 L/h", preco:"Ver preço", link:"https://vt.tiktok.com/ZS95f8NUXVtMv-4bdwh/", video:"produto3.mp4" },
+    { nome:"Tênis Puma preto", desc:"Tênis casual preto com sola branca SoftFoam+", preco:"Ver preço", link:"https://vt.tiktok.com/ZS95f83K2bBYc-173yR/", video:"produto4.mp4" },
+    { nome:"Alimentador automático para aquário", desc:"Alimenta seus peixes sozinho, mesmo sem você em casa", preco:"Ver preço", link:"https://vt.tiktok.com/ZS95fLvh4qonS-ISBHo/", video:"produto5.mp4" }
+  ]},
+  { id:"mercado-livre", nome:"Mercado Livre", cor:"var(--ml)", corTxt:"#2d3277",
+    vitrine:"#", textoVitrine:"Ver meus recomendados no Mercado Livre", produtos:[
+    { nome:"Produto exemplo 1", desc:"Frete rápido, chega em poucos dias", preco:"R$ 89,90", link:"#" },
+    { nome:"Produto exemplo 2", desc:"O mais vendido da semana", preco:"R$ 129,90", link:"#" },
+    { nome:"Produto exemplo 3", desc:"Ótimo custo-benefício", preco:"R$ 49,90", link:"#" }
+  ]},
+  { id:"shopee", nome:"Shopee", cor:"var(--sh)", corTxt:"#fff",
+    vitrine:"#", textoVitrine:"Ver minha vitrine na Shopee", produtos:[
+    { nome:"Produto exemplo 1", desc:"Use cupom de frete grátis", preco:"R$ 39,90", link:"#" },
+    { nome:"Produto exemplo 2", desc:"Várias cores disponíveis", preco:"R$ 59,90", link:"#" },
+    { nome:"Produto exemplo 3", desc:"Preço de achadinho", preco:"R$ 24,90", link:"#" }
+  ]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("lojas").innerHTML = lojas.map(l => `
+  <section class="shelf" id="${l.id}">
+    <div class="sh-head">
+      <span class="dot" style="background:${l.cor}"></span>
+      <h2>${esc(l.nome)}</h2>
+      <span class="count">${l.produtos.length} produtos</span>
+    </div>
+    <a class="vit" href="${esc(l.vitrine)}" target="_blank" rel="noopener sponsored" style="background:${l.cor};color:${l.corTxt}">
+      ${esc(l.textoVitrine)}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <div class="list${l.produtos.length > 2 ? " r2" : ""}" tabindex="0" aria-label="Produtos ${esc(l.nome)}">
+      ${l.produtos.map(p => `
+        <a class="item${p.video ? " has-v" : ""}" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">
+          ${p.video ? `<span class="vthumb"><video src="${esc(p.video)}" muted loop playsinline preload="metadata"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
+          <span class="info">
+            <b>${esc(p.nome)}</b>
+            <small>${esc(p.desc)}</small>
+            <span class="row">
+              <span class="price">${esc(p.preco)}</span>
+              <span class="btn" style="background:${l.cor};color:${l.corTxt}">${p.link === "#" ? "Em breve" : "Comprar"}</span>
+            </span>
+          </span>
+        </a>`).join("")}
+    </div>
+    <div class="slide"><span>Arraste para o lado</span><button type="button" data-d="-1" aria-label="Voltar">‹</button><button type="button" data-d="1" aria-label="Avançar">›</button></div>
+    ${l.produtos.some(p => p.link === "#") ? '<p class="note">Produtos de exemplo: me mande seus links reais para trocar.</p>' : ""}
+  </section>`).join("");
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* Vídeos dentro dos cartões: toca só o que está na tela */
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const vd = e.target;
+  if (e.isIntersecting && !matchMedia("(prefers-reduced-motion:reduce)").matches) { const p = vd.play(); if (p) p.catch(() => {}); } else vd.pause();
+}), { threshold: .5 });
+document.querySelectorAll(".item video").forEach(vd => vio.observe(vd));
+/* Setas das prateleiras */
+document.querySelectorAll(".shelf").forEach(sec => {
+  const lista = sec.querySelector(".list"), bts = sec.querySelectorAll(".slide button");
+  const passo = d => { const c = lista.querySelector(".item"); if (c) lista.scrollBy({ left: d * (c.offsetWidth + 12), behavior: "smooth" }); };
+  const marca = () => { const m = lista.scrollWidth - lista.clientWidth; bts[0].disabled = lista.scrollLeft < 4; bts[1].disabled = lista.scrollLeft > m - 4; if (m < 4) sec.querySelector(".slide").style.display = "none"; };
+  bts.forEach(b => b.addEventListener("click", () => passo(+b.dataset.d)));
+  lista.addEventListener("scroll", marca, { passive: true });
+  lista.addEventListener("keydown", e => { if (e.key === "ArrowRight") passo(1); if (e.key === "ArrowLeft") passo(-1); });
+  addEventListener("resize", marca); marca();
+});
+/* Animação de entrada ao rolar */
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+if ("IntersectionObserver" in window && !calm) {
+  document.documentElement.classList.add("js");
+  const alvos = document.querySelectorAll(".item,.sh-head");
+  alvos.forEach(el => el.classList.add("hide"));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      const irmaos = [...e.target.parentElement.children];
+      e.target.style.transitionDelay = (irmaos.indexOf(e.target) * 0.08) + "s";
+      e.target.classList.remove("hide"); io.unobserve(e.target);
+    }
+  }), { threshold: .15 });
+  alvos.forEach(el => io.observe(el));
+}
+/* Aba ativa acompanha a rolagem */
+const abas = document.querySelectorAll(".tabs a");
+const io2 = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) abas.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll(".shelf").forEach(s => io2.observe(s));
+}
+</script>
+</body>
+</html>
