@@ -85,8 +85,8 @@ main{padding:8px 0 24px}
 .slide button:disabled{opacity:.35;cursor:default}
 @media(min-width:560px){.list{grid-auto-columns:78%}}
 .item{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;transition:transform .25s,box-shadow .25s,opacity .6s,translate .6s}
-.item:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 10px 24px rgba(0,0,0,.14)}
-.item:active{transform:scale(.98)}
+.item:hover{box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.btn{min-height:44px;display:inline-flex;align-items:center}
 .js .item.hide{opacity:0;translate:0 26px}
 .sh-head{transition:opacity .6s,translate .6s}.js .sh-head.hide{opacity:0;translate:-20px 0}
 .btn{transition:transform .2s}.item:hover .btn{transform:translateX(3px)}
@@ -100,7 +100,7 @@ main{padding:8px 0 24px}
 .btn{margin-left:auto;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
 .item.has-v{grid-template-columns:110px minmax(0,1fr)}
 .vthumb{width:110px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#141414;position:relative}
-.vthumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vthumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-touch-callout:none;user-select:none}
 .note{font-size:13px;color:var(--mut);margin:10px 2px 0}
 .vit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-bottom:14px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
 .vit::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 3.2s ease-in-out 1s infinite}
@@ -168,17 +168,17 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
     </a>
     <div class="list${l.produtos.length > 2 ? " r2" : ""}" tabindex="0" aria-label="Produtos ${esc(l.nome)}">
       ${l.produtos.map(p => `
-        <a class="item${p.video ? " has-v" : ""}" href="${esc(p.link)}" target="_blank" rel="noopener sponsored">
-          ${p.video ? `<span class="vthumb"><video src="${esc(p.video)}" muted loop playsinline preload="metadata"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
+        <div class="item${p.video ? " has-v" : ""}">
+          ${p.video ? `<span class="vthumb"><video src="${esc(p.video)}" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="metadata" tabindex="-1" aria-hidden="true"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
           <span class="info">
             <b>${esc(p.nome)}</b>
             <small>${esc(p.desc)}</small>
             <span class="row">
               <span class="price">${esc(p.preco)}</span>
-              <span class="btn" style="background:${l.cor};color:${l.corTxt}">${p.link === "#" ? "Em breve" : "Comprar"}</span>
+              ${p.link === "#" ? `<span class="btn" style="background:${l.cor};color:${l.corTxt};opacity:.6">Em breve</span>` : `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" style="background:${l.cor};color:${l.corTxt};text-decoration:none">Comprar</a>`}
             </span>
           </span>
-        </a>`).join("")}
+        </div>`).join("")}
     </div>
     <div class="slide"><span>Arraste para o lado</span><button type="button" data-d="-1" aria-label="Voltar">‹</button><button type="button" data-d="1" aria-label="Avançar">›</button></div>
     ${l.produtos.some(p => p.link === "#") ? '<p class="note">Produtos de exemplo: me mande seus links reais para trocar.</p>' : ""}
