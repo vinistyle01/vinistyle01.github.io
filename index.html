@@ -145,7 +145,7 @@ main{padding:8px 0 24px}
 .vthumb{width:110px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#141414;position:relative}
 .vthumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-touch-callout:none;user-select:none}
 .note{font-size:13px;color:var(--mut);margin:10px 2px 0}
-.vit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-bottom:14px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.vit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-bottom:14px;border-radius:16px;font-weight:700;font-size:clamp(14px,4.3vw,17px);white-space:nowrap;padding:0 12px;text-decoration:none;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
 .vit::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 3.2s ease-in-out 1s infinite}
 @keyframes sweep{60%,100%{transform:translateX(100%)}}
 .vit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
@@ -215,7 +215,7 @@ const lojas = [
     { nome:"Alimentador automático para aquário", desc:"Alimenta seus peixes sozinho, mesmo sem você em casa", preco:"Ver preço", link:"https://vt.tiktok.com/ZS95fLvh4qonS-ISBHo/", video:"produto5.mp4" }
   ]},
   { id:"mercado-livre", nome:"Mercado Livre", cor:"var(--ml)", corTxt:"#2d3277",
-    vitrine:"#", textoVitrine:"Ver meus recomendados no Mercado Livre", produtos:[
+    vitrine:"#", textoVitrine:"Recomendados no Mercado Livre", produtos:[
     { nome:"Produto exemplo 1", desc:"Frete rápido, chega em poucos dias", preco:"R$ 89,90", link:"#" },
     { nome:"Produto exemplo 2", desc:"O mais vendido da semana", preco:"R$ 129,90", link:"#" },
     { nome:"Produto exemplo 3", desc:"Ótimo custo-benefício", preco:"R$ 49,90", link:"#" }
