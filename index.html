@@ -119,9 +119,9 @@ main{padding:8px 0 24px}
 .list::-webkit-scrollbar{display:none}
 .list.r2{grid-template-rows:repeat(2,auto)}
 .list>.item{scroll-snap-align:start}
-.slide{display:flex;align-items:center;gap:8px;margin-top:4px}
-.slide span{color:var(--mut);font-size:14px;margin-right:auto}
-.slide button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:transform .2s,opacity .2s}
+.slide{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.slide span{color:var(--ink);font-size:16px;font-weight:700;margin-right:auto}
+.slide button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;font-size:22px;line-height:1;cursor:pointer;transition:transform .2s,opacity .2s}
 .slide button:active{transform:scale(.9)}
 .slide button:disabled{opacity:.35;cursor:default}
 @media(min-width:560px){.list{grid-auto-columns:74%}}
@@ -239,6 +239,7 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
       ${esc(l.textoVitrine)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>`}
+    <div class="slide"><span>👉 Arraste para o lado</span><button type="button" data-d="-1" aria-label="Voltar">‹</button><button type="button" data-d="1" aria-label="Avançar">›</button></div>
     <div class="list${l.produtos.length > 2 ? " r2" : ""}" tabindex="0" aria-label="Produtos ${esc(l.nome)}">
       ${l.produtos.map(p => `
         <div class="item${p.video || p.foto ? " has-v" : ""}">
@@ -253,7 +254,6 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
           </span>
         </div>`).join("")}
     </div>
-    <div class="slide"><span>Arraste para o lado</span><button type="button" data-d="-1" aria-label="Voltar">‹</button><button type="button" data-d="1" aria-label="Avançar">›</button></div>
   </section>`).join("");
 document.getElementById("ano").textContent = new Date().getFullYear();
 
