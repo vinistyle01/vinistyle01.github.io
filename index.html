@@ -242,7 +242,7 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
     <div class="list${l.produtos.length > 2 ? " r2" : ""}" tabindex="0" aria-label="Produtos ${esc(l.nome)}">
       ${l.produtos.map(p => `
         <div class="item${p.video || p.foto ? " has-v" : ""}">
-          ${p.foto ? `<span class="vthumb"><img src="${esc(p.foto)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>` : p.video ? `<span class="vthumb"><video src="${esc(p.video)}" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="metadata" tabindex="-1" aria-hidden="true"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
+          ${p.foto ? `<span class="vthumb"><img src="${esc(p.foto)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>` : p.video ? `<span class="vthumb"><video src="${esc(p.video)}" poster="${esc(p.video.replace(/\.mp4$/, ".jpg"))}" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="metadata" tabindex="-1" aria-hidden="true"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
           <span class="info">
             <b>${esc(p.nome)}</b>
             <small>${esc(p.desc)}</small>
@@ -261,7 +261,7 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 const vio = new IntersectionObserver(es => es.forEach(e => {
   const vd = e.target;
   if (e.isIntersecting && !matchMedia("(prefers-reduced-motion:reduce)").matches) { const p = vd.play(); if (p) p.catch(() => {}); } else vd.pause();
-}), { threshold: .5 });
+}), { threshold: .01, rootMargin: "0px 300px" });
 document.querySelectorAll(".item video").forEach(vd => vio.observe(vd));
 /* Setas das prateleiras */
 document.querySelectorAll(".shelf").forEach(sec => {
@@ -277,7 +277,7 @@ document.querySelectorAll(".shelf").forEach(sec => {
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 if ("IntersectionObserver" in window && !calm) {
   document.documentElement.classList.add("js");
-  const alvos = document.querySelectorAll(".item,.sh-head");
+  const alvos = document.querySelectorAll(".sh-head");
   alvos.forEach(el => el.classList.add("hide"));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) {
