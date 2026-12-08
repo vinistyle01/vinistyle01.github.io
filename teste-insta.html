@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teste Instagram</title>
+<style>
+body{margin:0;background:#141414;color:#fff;font:16px/1.4 system-ui,sans-serif;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 6px}
+p{color:#cfcfcf;margin:0 0 16px}
+h2{font-size:17px;margin:22px 0 10px}
+a{display:block;margin:0 0 10px;padding:15px 16px;border-radius:14px;background:#2b6cf6;color:#fff;font-weight:700;text-decoration:none}
+a small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.tk{background:#111;border:2px solid #fe2c55}.ml{background:#ffe600;color:#2d3277}.sh{background:#ee4d2d}
+#info{font-size:12px;color:#888;word-break:break-all;margin-top:20px}
+</style>
+</head>
+<body>
+<h1>Teste pelo Instagram</h1>
+<p>Abra esta página pelo Instagram e toque em cada botão. Anote o número dos que abrirem o app certo ou o Safari.</p>
+
+<h2>Abrir o site no navegador</h2>
+<a id="s1" href="#">1. Abrir no Safari<small>x-safari</small></a>
+<a id="s2" href="#">2. Abrir no Chrome<small>só se tiver o Chrome</small></a>
+
+<h2>TikTok</h2>
+<a class="tk" href="https://vt.tiktok.com/ZS95ff4NSenb8-PriZp/" target="_blank" rel="noopener">3. Link normal do produto<small>vt.tiktok.com</small></a>
+<a class="tk" id="t2" href="#">4. Abrir o app do TikTok<small>atalho do app</small></a>
+
+<h2>Mercado Livre</h2>
+<a class="ml" href="https://meli.la/2xVaE2a" target="_blank" rel="noopener">5. Link normal<small>meli.la</small></a>
+<a class="ml" id="m2" href="#">6. Abrir o app do Mercado Livre<small>atalho do app</small></a>
+
+<h2>Shopee</h2>
+<a class="sh" href="https://br.shp.ee/nxami076" target="_blank" rel="noopener">7. Link normal<small>br.shp.ee</small></a>
+<a class="sh" id="p2" href="#">8. Abrir o app da Shopee<small>atalho do app</small></a>
+
+<div id="info"></div>
+<script>
+var site = "https://vinistyle01.github.io/";
+var ua = navigator.userAgent || "";
+var android = /android/i.test(ua);
+function intent(url, pkg) {
+  return "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=" + pkg +
+    ";S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+}
+var links = {
+  s1: android ? intent(site, "com.android.chrome") : "x-safari-https://" + site.replace(/^https?:\/\//, ""),
+  s2: android ? "googlechrome://navigate?url=" + encodeURIComponent(site) : "googlechromes://" + site.replace(/^https?:\/\//, ""),
+  t2: android ? intent("https://vt.tiktok.com/ZS95ff4NSenb8-PriZp/", "com.zhiliaoapp.musically") : "snssdk1233://",
+  m2: android ? intent("https://meli.la/2xVaE2a", "com.mercadolibre") : "meli://",
+  p2: android ? intent("https://br.shp.ee/nxami076", "com.shopee.br") : "shopeebr://"
+};
+Object.keys(links).forEach(function (id) {
+  var a = document.getElementById(id);
+  a.href = links[id];
+  a.addEventListener("click", function (e) { e.preventDefault(); location.href = links[id]; });
+});
+document.getElementById("info").textContent = ua;
+</script>
+</body>
+</html>
