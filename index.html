@@ -56,9 +56,26 @@ a{color:inherit}
   var url = location.href.split("#")[0], sem = url.replace(/^https?:\/\//, "");
   document.addEventListener("DOMContentLoaded", function(){
     document.getElementById("ir-bt").addEventListener("click", function(){
-      if (/android/i.test(ua)) location.href = "intent://" + sem + "#Intent;scheme=https;package=com.android.chrome;end";
-      else if (/iphone|ipad|ipod/i.test(ua)) location.href = "x-safari-https://" + sem;
-      setTimeout(function(){ document.getElementById("ir-ok").textContent = "Se não abriu, use os 3 pontinhos ⋯ lá em cima ↗"; }, 1500);
+      /* Tenta um jeito de cada vez; se a página continuar aberta, passa para o próximo */
+      var jeitos = /android/i.test(ua) ? [
+        "intent://" + sem + "#Intent;scheme=https;package=com.android.chrome;end",
+        "googlechrome://navigate?url=" + encodeURIComponent(url),
+        "intent://" + sem + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end"
+      ] : /iphone|ipad|ipod/i.test(ua) ? [
+        "x-safari-https://" + sem,
+        "googlechromes://" + sem
+      ] : [];
+      var saiu = false;
+      var marca = function(){ if (document.visibilityState === "hidden") saiu = true; };
+      document.addEventListener("visibilitychange", marca);
+      addEventListener("pagehide", function(){ saiu = true; }, { once: true });
+      var i = 0;
+      (function tenta(){
+        if (saiu) return;
+        if (i < jeitos.length) { location.href = jeitos[i++]; setTimeout(tenta, 900); return; }
+        window.open(url, "_blank");
+        setTimeout(function(){ if (!saiu) document.getElementById("ir-ok").textContent = "Se não abriu, use os 3 pontinhos ⋯ lá em cima ↗"; }, 900);
+      })();
     });
     document.getElementById("ir-fica").addEventListener("click", function(){ document.documentElement.classList.remove("notk"); });
   });
