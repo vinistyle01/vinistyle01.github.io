@@ -98,6 +98,19 @@ h1{font:clamp(38px,11vw,60px)/.95 "Archivo Black",sans-serif;margin:6px 0 0;lett
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;text-align:center;line-height:1.15;padding:4px;transition:transform .2s,box-shadow .2s;animation:up .6s both}
 .tabs a:nth-child(2){animation-delay:.1s}.tabs a:nth-child(3){animation-delay:.2s}
 .tabs a:hover,.tabs a.on{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.tabs .busca-box{display:block;padding-top:0;padding-bottom:12px}
+.busca{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 12px;min-height:50px;transition:border-color .2s}
+.busca:focus-within{border-color:var(--ink)}
+.busca svg{width:20px;height:20px;flex:none;color:var(--mut)}
+.busca input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 16px Inter,system-ui,sans-serif;outline:none;padding:12px 0}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca button{border:0;background:var(--line);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;flex:none}
+#busca{padding-top:14px;padding-bottom:24px}
+#busca h2{font-size:18px;margin:0 0 12px}
+#busca .res{display:grid;gap:12px}
+#busca .item{opacity:1;translate:none}
+.loja-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.nada{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut)}
 .t-ml{background:var(--ml);color:#2d3277}.t-sh{background:var(--sh);color:#fff}.t-tk{background:#141414;color:#fff;box-shadow:inset 3px 0 0 var(--tk2),inset -3px 0 0 var(--tk)}
 </style>
 <nav class="tabs" aria-label="Lojas">
@@ -105,6 +118,13 @@ h1{font:clamp(38px,11vw,60px)/.95 "Archivo Black",sans-serif;margin:6px 0 0;lett
     <a class="t-tk" href="#tiktok-shop">TikTok Shop</a>
     <a class="t-ml" href="#mercado-livre">Mercado Livre</a>
     <a class="t-sh" href="#shopee">Shopee</a>
+  </div>
+  <div class="wrap busca-box">
+    <label class="busca" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Pesquisar produto..." autocomplete="off" enterkeyhint="search" aria-label="Pesquisar produto">
+      <button type="button" id="q-x" aria-label="Limpar pesquisa" hidden>✕</button>
+    </label>
   </div>
 </nav>
 
@@ -150,6 +170,7 @@ main{padding:8px 0 24px}
 .vit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .vit svg{width:20px;height:20px;flex:none}
 </style>
+<section class="wrap" id="busca" hidden aria-live="polite"></section>
 <main class="wrap" id="lojas"></main>
 
 <style>
@@ -262,6 +283,38 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
     </div>
   </section>`).join("");
 document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* Pesquisa: acha qualquer produto das 3 lojas */
+const semAcento = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const todos = lojas.flatMap(l => l.produtos.filter(p => p.link !== "#").map(p => ({ p, l, txt: semAcento(p.nome + " " + p.desc + " " + l.nome) })));
+const qIn = document.getElementById("q"), qX = document.getElementById("q-x"), bx = document.getElementById("busca"), main = document.getElementById("lojas");
+const capa = p => p.foto || (p.video ? p.video.replace(/\.mp4$/, ".jpg") : "");
+const pesquisa = () => {
+  const q = semAcento(qIn.value.trim());
+  qX.hidden = !q;
+  if (!q) { bx.hidden = true; main.hidden = false; return; }
+  const palavras = q.split(/\s+/);
+  const achou = todos.filter(o => palavras.every(w => o.txt.includes(w)));
+  main.hidden = true; bx.hidden = false;
+  bx.innerHTML = achou.length ? `<h2>${achou.length} ${achou.length === 1 ? "produto encontrado" : "produtos encontrados"}</h2><div class="res">` + achou.map(({ p, l }) => `
+    <div class="item has-v">
+      ${capa(p) ? `<span class="vthumb"><img src="${esc(capa(p))}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.charAt(0))}</span>`}
+      <span class="info">
+        <span class="loja-tag" style="background:${l.cor};color:${l.corTxt}">${esc(l.nome)}</span>
+        <b>${esc(p.nome)}</b>
+        <small>${esc(p.desc)}</small>
+        <span class="row">
+          <span class="price">${esc(p.preco)}</span>
+          <a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" style="background:${l.corBtn || l.cor};color:${l.corBtnTxt || l.corTxt};text-decoration:none">Comprar</a>
+        </span>
+      </span>
+    </div>`).join("") + "</div>"
+    : `<div class="nada">Nenhum produto encontrado para "<b>${esc(qIn.value.trim())}</b>".<br>Tente outra palavra.</div>`;
+};
+qIn.addEventListener("input", pesquisa);
+qIn.addEventListener("keydown", e => { if (e.key === "Enter") qIn.blur(); });
+qX.addEventListener("click", () => { qIn.value = ""; pesquisa(); qIn.focus(); });
+document.querySelectorAll(".tabs a").forEach(a => a.addEventListener("click", () => { if (qIn.value) { qIn.value = ""; pesquisa(); } }));
 
 /* Vídeos dentro dos cartões: toca só o que está na tela */
 const vio = new IntersectionObserver(es => es.forEach(e => {
