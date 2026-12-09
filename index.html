@@ -157,8 +157,12 @@ main{padding:8px 0 24px}
 .thumb{width:72px;height:72px;border-radius:12px;display:grid;place-items:center;font:28px/1 "Archivo Black",sans-serif}
 .info b{display:block;font-size:16px;line-height:1.3}
 .info small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}
+.row .price{margin-right:auto}
 .price{font-weight:700;white-space:nowrap}
+.item.tap2{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.item.arm{position:relative;border-color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 10px 24px rgba(0,0,0,.25);transform:scale(1.015)}
+.item.arm::after{content:"Toque de novo para abrir";position:absolute;left:18px;bottom:18px;width:100px;text-align:center;background:var(--ink);color:var(--bg);font:700 12px/1.25 Inter,system-ui,sans-serif;padding:6px 8px;border-radius:12px;pointer-events:none;animation:up .25s both;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .btn{margin-left:auto;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
 .item.has-v{grid-template-columns:110px minmax(0,1fr)}
 .vthumb{width:110px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#141414;position:relative}
@@ -269,13 +273,13 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
     <div class="slide"><span>👉 Arraste para o lado</span><button type="button" data-d="-1" aria-label="Voltar">‹</button><button type="button" data-d="1" aria-label="Avançar">›</button></div>
     <div class="list${l.produtos.length > 2 ? " r2" : ""}" tabindex="0" aria-label="Produtos ${esc(l.nome)}">
       ${l.produtos.map(p => `
-        <div class="item${p.video || p.foto ? " has-v" : ""}">
+        <div class="item${p.video || p.foto ? " has-v" : ""}${p.link !== "#" ? " tap2" : ""}">
           ${p.foto ? `<span class="vthumb"><img src="${esc(p.foto)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>` : p.video ? `<span class="vthumb"><video src="${esc(p.video)}" poster="${esc(p.video.replace(/\.mp4$/, ".jpg"))}" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="metadata" tabindex="-1" aria-hidden="true"></video></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.trim().charAt(0))}</span>`}
           <span class="info">
             <b>${esc(p.nome)}</b>
             <small>${esc(p.desc)}</small>
             <span class="row">
-              <span class="price">${esc(p.preco)}</span>
+              ${p.preco && p.preco !== "Ver preço" ? `<span class="price">${esc(p.preco)}</span>` : ""}
               ${p.link === "#" ? `<span class="btn" style="background:${l.corBtn || l.cor};color:${l.corBtnTxt || l.corTxt};opacity:.6">Em breve</span>` : `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" style="background:${l.corBtn || l.cor};color:${l.corBtnTxt || l.corTxt};text-decoration:none">Comprar</a>`}
             </span>
           </span>
@@ -283,6 +287,20 @@ document.getElementById("lojas").innerHTML = lojas.map(l => `
     </div>
   </section>`).join("");
 document.getElementById("ano").textContent = new Date().getFullYear();
+
+/* Cartão: 1º toque destaca, 2º toque abre o produto */
+let armado = null, armTimer = 0;
+const desarma = () => { if (armado) armado.classList.remove("arm"); armado = null; clearTimeout(armTimer); };
+document.addEventListener("click", e => {
+  if (!e.target.closest || e.target.closest("a,button,input,label")) return;
+  const card = e.target.closest(".item.tap2");
+  if (!card) { desarma(); return; }
+  const b = card.querySelector("a.btn");
+  if (!b) return;
+  if (armado === card) { desarma(); b.click(); return; }
+  desarma(); armado = card; card.classList.add("arm");
+  armTimer = setTimeout(desarma, 4000);
+});
 
 /* Pesquisa: acha qualquer produto das 3 lojas */
 const semAcento = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -297,14 +315,14 @@ const pesquisa = () => {
   const achou = todos.filter(o => palavras.every(w => o.txt.includes(w)));
   main.hidden = true; bx.hidden = false;
   bx.innerHTML = achou.length ? `<h2>${achou.length} ${achou.length === 1 ? "produto encontrado" : "produtos encontrados"}</h2><div class="res">` + achou.map(({ p, l }) => `
-    <div class="item has-v">
+    <div class="item has-v tap2">
       ${capa(p) ? `<span class="vthumb"><img src="${esc(capa(p))}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>` : `<span class="thumb" style="background:${l.cor};color:${l.corTxt}">${esc(p.nome.charAt(0))}</span>`}
       <span class="info">
         <span class="loja-tag" style="background:${l.cor};color:${l.corTxt}">${esc(l.nome)}</span>
         <b>${esc(p.nome)}</b>
         <small>${esc(p.desc)}</small>
         <span class="row">
-          <span class="price">${esc(p.preco)}</span>
+          ${p.preco && p.preco !== "Ver preço" ? `<span class="price">${esc(p.preco)}</span>` : ""}
           <a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" style="background:${l.corBtn || l.cor};color:${l.corBtnTxt || l.corTxt};text-decoration:none">Comprar</a>
         </span>
       </span>
